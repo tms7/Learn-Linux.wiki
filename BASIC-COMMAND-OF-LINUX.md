@@ -1,6 +1,4 @@
-cat basic_commands.md
 ### Locating Applications
-Depending on the specific distribution, programs and software packages can be installed in various directories. In general, executable programs should live in the following directories
 
 ```
 /bin
@@ -21,7 +19,6 @@ $ whereis diff
 diff: /usr/bin/diff /usr/share/man/man1/diff.1.gz
 ```
 ### Accessing Directories
-The following commands are useful for directory navigation:
 
 |Command|Result|
 |-------|-----------|
@@ -31,7 +28,6 @@ The following commands are useful for directory navigation:
 |cd /	|Changes your current directory to the root (/) directory|
 
 ### Exploring the Filesystem
-The tree command is a good way to get a bird’s-eye view of the filesystem tree. The following commands can help in exploring the filesystem:
 
 |Command|Result|
 |-------|-----------|
@@ -57,7 +53,7 @@ Note that two files now appear to exist. However, a closer inspection of the fil
 134415251 -rw-r--r--. 2 root root 604 Feb 16 11:49 file1.txt
 134415251 -rw-r--r--. 2 root root 604 Feb 16 11:49 file2.txt
 ```
-The -i option prints out in the first column the i-node number, which is a unique quantity for each file object. This field is the same for both of the two files; what is really going on here is that it is only one file but it has more than one name associated with it,  as is indicated by the 2 that appears in the output.
+
 
 ```
 # ln file1.txt file3.txt
@@ -79,10 +75,6 @@ Symbolic or Soft links are created with the -s option as in:
 134415252 lrwxrwxrwx. 1 root root   9 Feb 16 11:59 file4.txt -> file1.txt
 ```
 Notice file4.txt no longer appears to be a regular file, and it clearly points to file1 and has a different inode number. Symbolic links take no extra space on the filesystem. They are extremely convenient as they can easily be modified to point to different places. An easy way to create a shortcut from your home directory to long pathnames is to create a symbolic link.
-
-Unlike hard links, soft links can point to objects even on different filesystems (or partitions) which may or may not be currently available or even exist. In the case where the link does not point to a currently available or existing object, you obtain a dangling link.
-
-Hard links are very useful and they save space, but you have to be careful with their use, sometimes in subtle ways. For one thing if you remove either file1.txt or file2.txt in the example, the inode object will remain, which might be undesirable as it may lead to subtle errors later if you recreate a file of that name. If you edit one of the files, exactly what happens depends on your editor; most editors including vi and gedit will retain the link by default but it is possible that modifying one of the names may break the link and result in the creation of two objects.
 
 
 
