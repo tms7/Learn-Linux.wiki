@@ -15,13 +15,18 @@
 |One way to locate programs is to employ the ``which`` utility. |
 |----------------------------------------------------------------------------------|
 |For example, to find out exactly where the diff program resides on the filesystem:|
-|----------------------------------------------------------------------------------|
+
+
 
 ```
 $ which diff
 /usr/bin/diff
 ```
 If which does not find the program, whereis is a good alternative because it looks for packages in a broader range of system directories:
+
+
+
+***
 ```
 $ whereis diff
 diff: /usr/bin/diff /usr/share/man/man1/diff.1.gz
@@ -88,3 +93,7 @@ Notice file4.txt no longer appears to be a regular file, and it clearly points t
 
 
 
+
+***
+
+***
