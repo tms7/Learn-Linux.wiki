@@ -1,4 +1,4 @@
-### Locating Applications
+|### Locating Applications |
 
 ```
 /bin
